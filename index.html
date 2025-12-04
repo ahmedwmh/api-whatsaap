@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management & Messaging</title>
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="header-logo">
+        <img src="/logo.svg" alt="App Logo" class="app-logo">
+        <h1>User Management & Messaging</h1>
+      </div>
+      
+      <!-- Add User Form -->
+      <div class="container">
+        <h2>Add New User</h2>
+        <form id="addUserForm" class="email-form">
+          <div class="form-group">
+            <label for="userName">Name:</label>
+            <input type="text" id="userName" required>
+          </div>
+          <div class="form-group">
+            <label for="userPhone">Phone:</label>
+            <input type="text" id="userPhone" placeholder="+9647713553241" required>
+          </div>
+          
+          <!-- OTP Section (hidden initially) -->
+          <div id="otpSection" class="otp-section" style="display: none;">
+            <div class="form-group">
+              <label for="otpInput">Enter OTP Code:</label>
+              <input type="text" id="otpInput" placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]{6}">
+              <small>We sent a verification code to your phone. Please enter it below.</small>
+            </div>
+            <div class="otp-actions">
+              <button type="button" id="verifyOTPBtn" class="send-btn">Verify & Add User</button>
+              <button type="button" id="resendOTPBtn" class="btn-secondary">Resend OTP</button>
+            </div>
+          </div>
+          
+          <button type="submit" id="addUserBtn" class="send-btn">Send OTP & Add User</button>
+        </form>
+      </div>
+
+      <!-- Bulk Message Section -->
+      <div class="container">
+        <button id="toggleBulkForm" class="btn-bulk-toggle">
+          <span>📨</span> Send Bulk Message
+        </button>
+        <div id="bulkMessageFormContainer" class="bulk-form-container" style="display: none;">
+          <form id="bulkMessageForm" class="email-form">
+            <div class="form-group">
+              <label for="bulkMessage">Message:</label>
+              <textarea id="bulkMessage" rows="4" placeholder="Enter your message here..." required></textarea>
+            </div>
+            <button type="submit" class="send-btn">Send to All Users</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Users List -->
+      <div class="container">
+        <div class="users-header">
+          <h2>All Users</h2>
+          <div class="search-sort-controls">
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="🔍 Search by name or phone..." />
+            </div>
+            <select id="sortSelect" class="sort-select">
+              <option value="name-asc">Sort: Name (A-Z)</option>
+              <option value="name-desc">Sort: Name (Z-A)</option>
+            </select>
+          </div>
+        </div>
+        <div id="usersList"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
